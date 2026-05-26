@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Plan Financiero: Cenica Porto Hotel (Financiado)</title>
+    <style>
+        :root {
+            --primary-color: #0a2540;
+            --secondary-color: #1e5f8e;
+            --accent-color: #3498db;
+            --text-color: #2c3e50;
+            --light-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+            --success-color: #27ae60;
+            --warning-color: #e74c3c;
+            --danger-color: #c0392b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            padding: 0;
+            margin: 0;
+        }
+
+        .container-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px 0;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .header-text {
+            flex: 1;
+            text-align: center;
+            padding: 0 30px;
+        }
+
+        .header-text h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .language-toggle {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .language-toggle:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #f0f7ff, #e6f0ff);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--accent-color);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            margin-bottom: 10px;
+        }
+
+        .card strong {
+            color: var(--primary-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        tr:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .financiacion {
+            color: var(--warning-color);
+            font-weight: 700;
+        }
+
+        .positivo {
+            color: var(--success-color);
+            font-weight: 700;
+        }
+
+        .negativo {
+            color: var(--danger-color);
+            font-weight: 700;
+        }
+
+        .footer-note {
+            font-size: 0.95em;
+            color: #5a6c7d;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            line-height: 1.8;
+        }
+
+        .footer-note strong {
+            color: var(--primary-color);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px 15px 15px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            border-radius: 8px;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .highlight-card {
+            background: linear-gradient(145deg, #fff9e6, #fff3cc);
+            border-left: 4px solid #f39c12;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .highlight-card h3 {
+            text-align: center;
+            color: #d35400;
+            font-size: 1.8rem;
+            margin: 15px 0;
+        }
+
+        .highlight-card p {
+            text-align: center;
+            font-size: 0.95em;
+            color: #7f8c8d;
+        }
+
+        .risk-card {
+            background: linear-gradient(145deg, #ffeaa7, #fdcb6e);
+            border-left: 4px solid #e17055;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .risk-card h3 {
+            color: #d63031;
+            margin-bottom: 15px;
+        }
+
+        .strategy-table {
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        }
+
+        .strategy-table th {
+            background: linear-gradient(135deg, #e17055, #fdcb6e);
+            color: white;
+        }
+
+        .strategy-table td {
+            vertical-align: middle;
+        }
+
+        .strategy-table tr:nth-child(even) {
+            background-color: rgba(253, 203, 110, 0.1);
+        }
+
+        .strategy-table tr:hover {
+            background-color: rgba(253, 203, 110, 0.2);
+        }
+
+        .strategy-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .strategy-name {
+            font-weight: 600;
+            color: #2d3436;
+        }
+
+        .strategy-desc {
+            font-size: 0.9em;
+            color: #636e72;
+        }
+
+        .risk-warning {
+            background-color: rgba(230, 126, 34, 0.1);
+            border-left: 4px solid #e67e22;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        .risk-warning p {
+            color: #d35400;
+            font-weight: 500;
+        }
+
+        /* Estilos para el video */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .video-container video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .video-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px 15px 15px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .video-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .video-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Transición suave para el cambio de idioma */
+        .translatable {
+            transition: opacity 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .header-text {
+                padding: 0 20px;
+            }
+            
+            .header-text h1 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .video-container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-wrapper">
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="https://z-cdn-media.chatglm.cn/files/99af32ca-a8d7-4df3-8ad3-cdbe58f86bc5.png?auth_key=1878057654-0f2245b86f1d48ff8aa12d7ef2a54419-0-801bf19f37a92c48056ba796d0746103" alt="Takyma Investment Pioneer">
+            </div>
+            <div class="header-text">
+                <h1 class="translatable" data-es="Análisis de Inversión y Financiación" data-en="Investment and Financing Analysis">Análisis de Inversión y Financiación</h1>
+                <p class="translatable" data-es="Cenica Porto Hotel, Curio Collection by Hilton" data-en="Cenica Porto Hotel, Curio Collection by Hilton">Cenica Porto Hotel, Curio Collection by Hilton</p>
+            </div>
+            <button class="language-toggle" id="langToggle">EN</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            <div class="card">
+                <h3 class="translatable" data-es="Estructura de la Operación" data-en="Operation Structure">Estructura de la Operación</h3>
+                <p class="translatable" data-es="Inversión Total:" data-en="Total Investment:">Inversión Total: <strong>38.500.000 €</strong></p>
+                <p class="translatable" data-es="Financiación:" data-en="Financing:">Financiación: <strong>100% (LTV)</strong></p>
+                <p class="translatable" data-es="Tipo de Interés:" data-en="Interest Rate:">Tipo de Interés: <strong>1% Anual (USD)</strong></p>
+                <p class="translatable" data-es="Plazo:" data-en="Term:">Plazo: <strong>15 años</strong></p>
+            </div>
+            <div class="card">
+                <h3 class="translatable" data-es="Servicio de la Deuda" data-en="Debt Service">Servicio de la Deuda</h3>
+                <p class="translatable" data-es="Cuota Anual (P+I):" data-en="Annual Payment (P+I):">Cuota Anual (P+I): <strong class="financiacion">2.771.517 €</strong></p>
+                <p class="translatable" data-es="Total Intereses:" data-en="Total Interest:">Total Intereses: 3.072.755 €</p>
+                <p class="translatable" data-es="Total a Pagar:" data-en="Total to Pay:">Total a Pagar: 41.572.755 €</p>
+            </div>
+        </div>
+
+        <div class="risk-card">
+            <h3 class="translatable" data-es="⚠️ Gestión de Riesgo de Cambio Divisa" data-en="⚠️ Currency Exchange Risk Management">⚠️ Gestión de Riesgo de Cambio Divisa</h3>
+            <p class="translatable" data-es="El préstamo está denominado en USD mientras que los ingresos del hotel son en EUR. A continuación se detallan las estrategias de cobertura para mitigar el riesgo de cambio durante los próximos 15 años." data-en="The loan is denominated in USD while hotel revenues are in EUR. Below are hedging strategies to mitigate exchange risk over the next 15 years.">El préstamo está denominado en USD mientras que los ingresos del hotel son en EUR. A continuación se detallan las estrategias de cobertura para mitigar el riesgo de cambio durante los próximos 15 años.</p>
+        </div>
+
+        <h2 class="translatable" data-es="1. Estructuras de Cobertura de Riesgo de Cambio" data-en="1. Currency Risk Hedging Structures">1. Estructuras de Cobertura de Riesgo de Cambio</h2>
+        <table class="strategy-table">
+            <thead>
+                <tr>
+                    <th class="translatable" data-es="Estrategia" data-en="Strategy">Estrategia</th>
+                    <th class="translatable" data-es="Descripción" data-en="Description">Descripción</th>
+                    <th class="translatable" data-es="Coste Estimado" data-en="Estimated Cost">Coste Estimado</th>
+                    <th class="translatable" data-es="Riesgo Residual" data-en="Residual Risk">Riesgo Residual</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="strategy-icon">🛡️</span>
+                        <div>
+                            <div class="strategy-name translatable" data-es="Forward Contract" data-en="Forward Contract">Forward Contract</div>
+                            <div class="strategy-desc translatable" data-es="Contratos a plazo para fijar tipo de cambio" data-en="Forward contracts to fix exchange rate">Contratos a plazo para fijar tipo de cambio</div>
+                        </div>
+                    </td>
+                    <td class="translatable" data-es="Cobertura total del flujo de pago anual. Fija tipo de cambio para el 100% de la deuda." data-en="Total coverage of annual payment flow. Fixes exchange rate for 100% of the debt.">Cobertura total del flujo de pago anual. Fija tipo de cambio para el 100% de la deuda.</td>
+                    <td class="translatable" data-es="0.5-1.5% anual sobre el importe cubierto" data-en="0.5-1.5% annual on covered amount">0.5-1.5% anual sobre el importe cubierto</td>
+                    <td class="translatable" data-es="Bajo (riesgo de contraparte)" data-en="Low (counterparty risk)">Bajo (riesgo de contraparte)</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="strategy-icon">📊</span>
+                        <div>
+                            <div class="strategy-name translatable" data-es="Opciones de Compra (Calls)" data-en="Purchase Options (Calls)">Opciones de Compra (Calls)</div>
+                            <div class="strategy-desc translatable" data-es="Derecho a comprar USD a tipo fijado" data-en="Right to buy USD at fixed rate">Derecho a comprar USD a tipo fijado</div>
+                        </div>
+                    </td>
+                    <td class="translatable" data-es="Protección si EUR/USD se debilita. Permite beneficiarse de apreciación del EUR." data-en="Protection if EUR/USD weakens. Allows benefit from EUR appreciation.">Protección si EUR/USD se debilita. Permite beneficiarse de apreciación del EUR.</td>
+                    <td class="translatable" data-es="Prima del 1.5-3% anual" data-en="Premium of 1.5-3% annual">Prima del 1.5-3% anual</td>
+                    <td class="translatable" data-es="Medio (coste de prima)" data-en="Medium (premium cost)">Medio (coste de prima)</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="strategy-icon">⚖️</span>
+                        <div>
+                            <div class="strategy-name translatable" data-es="Cobertura Parcial (70%)" data-en="Partial Coverage (70%)">Cobertura Parcial (70%)</div>
+                            <div class="strategy-desc translatable" data-es="Combinación de forwards y opciones" data-en="Combination of forwards and options">Combinación de forwards y opciones</div>
+                        </div>
+                    </td>
+                    <td class="translatable" data-es="Cubre el 70% de la deuda con forward y deja 30% expuesto a variación favorable." data-en="Covers 70% of debt with forward and leaves 30% exposed to favorable variation.">Cubre el 70% de la deuda con forward y deja 30% expuesto a variación favorable.</td>
+                    <td class="translatable" data-es="0.8-1.2% anual" data-en="0.8-1.2% annual">0.8-1.2% anual</td>
+                    <td class="translatable" data-es="Bajo-Medio" data-en="Low-Medium">Bajo-Medio</td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="strategy-icon">🏦</span>
+                        <div>
+                            <div class="strategy-name translatable" data-es="Préstamo Dual Currency" data-en="Dual Currency Loan">Préstamo Dual Currency</div>
+                            <div class="strategy-desc translatable" data-es="Pago en EUR con tipo de cambio garantizado" data-en="Payment in EUR with guaranteed exchange rate">Pago en EUR con tipo de cambio garantizado</div>
+                        </div>
+                    </td>
+                    <td class="translatable" data-es="Préstamo estructurado para pago en EUR con tipo de interés inicial fijado." data-en="Structured loan for EUR payment with initial fixed interest rate.">Préstamo estructurado para pago en EUR con tipo de interés inicial fijado.</td>
+                    <td class="translatable" data-es="Tipo de interés 1.5-2.5% anual" data-en="Interest rate 1.5-2.5% annual">Tipo de interés 1.5-2.5% anual</td>
+                    <td class="translatable" data-es="Muy bajo" data-en="Very low">Muy bajo</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="risk-warning">
+            <p class="translatable" data-es="<strong>Advertencia:</strong> Sin cobertura, una depreciación del EUR frente al USD de un 10% aumentaría el coste total de la deuda en aproximadamente 4.2 M€." data-en="<strong>Warning:</strong> Without hedging, a 10% depreciation of EUR against USD would increase the total debt cost by approximately 4.2 M€."><strong>Advertencia:</strong> Sin cobertura, una depreciación del EUR frente al USD de un 10% aumentaría el coste total de la deuda en aproximadamente 4.2 M€.</p>
+        </div>
+
+        <h2 class="translatable" data-es="2. Flujo de Caja Neto tras Servicio de Deuda (Con Cobertura)" data-en="2. Net Cash Flow After Debt Service (With Hedging)">2. Flujo de Caja Neto tras Servicio de Deuda (Con Cobertura)</h2>
+        <p class="translatable" data-es="Cálculo basado en un GOP (Gross Operating Profit) del 40% gestionado por la cadena Hilton, con estructura de cobertura recomendada (Forward Contract 100%)." data-en="Calculation based on a 40% GOP (Gross Operating Profit) managed by Hilton, with recommended hedging structure (100% Forward Contract).">Cálculo basado en un GOP (Gross Operating Profit) del 40% gestionado por la cadena Hilton, con estructura de cobertura recomendada (Forward Contract 100%).</p>
+        <table>
+            <thead>
+                <tr>
+                    <th class="translatable" data-es="Escenario Ocupación" data-en="Occupation Scenario">Escenario Ocupación</th>
+                    <th class="translatable" data-es="GOP Anual (40%)" data-en="Annual GOP (40%)">GOP Anual (40%)</th>
+                    <th class="translatable" data-es="Pago Préstamo (EUR)" data-en="Loan Payment (EUR)">Pago Préstamo (EUR)</th>
+                    <th class="translatable" data-es="Cash Flow Neto (Pre-Tax)" data-en="Net Cash Flow (Pre-Tax)">Cash Flow Neto (Pre-Tax)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="translatable" data-es="70% (Conservador)" data-en="70% (Conservative)">70% (Conservador)</td>
+                    <td>3.953.913 €</td>
+                    <td>2.771.517 €</td>
+                    <td class="positivo">1.182.396 €</td>
+                </tr>
+                <tr>
+                    <td class="translatable" data-es="80% (Moderado)" data-en="80% (Moderate)">80% (Moderado)</td>
+                    <td>4.518.758 €</td>
+                    <td>2.771.517 €</td>
+                    <td class="positivo">1.747.241 €</td>
+                </tr>
+                <tr>
+                    <td class="translatable" data-es="90% (Optimista)" data-en="90% (Optimistic)">90% (Optimista)</td>
+                    <td>5.083.603 €</td>
+                    <td>2.771.517 €</td>
+                    <td class="positivo">2.312.086 €</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="translatable" data-es="3. Análisis de Sensibilidad al Tipo de Cambio" data-en="3. Exchange Rate Sensitivity Analysis">3. Análisis de Sensibilidad al Tipo de Cambio</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th class="translatable" data-es="Escenario EUR/USD" data-en="EUR/USD Scenario">Escenario EUR/USD</th>
+                    <th class="translatable" data-es="Impacto en Cuota Anual" data-en="Impact on Annual Payment">Impacto en Cuota Anual</th>
+                    <th class="translatable" data-es="Impacto Total (15 años)" data-en="Total Impact (15 years)">Impacto Total (15 años)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="translatable" data-es="1.10 (Base)" data-en="1.10 (Base)">1.10 (Base)</td>
+                    <td>2.771.517 €</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td class="translatable" data-es="1.20 (-9.1% EUR)" data-en="1.20 (-9.1% EUR)">1.20 (-9.1% EUR)</td>
+                    <td class="negativo">3.048.669 €</td>
+                    <td class="negativo">+4.162.280 €</td>
+                </tr>
+                <tr>
+                    <td class="translatable" data-es="1.00 (+9.1% EUR)" data-en="1.00 (+9.1% EUR)">1.00 (+9.1% EUR)</td>
+                    <td class="positivo">2.524.107 €</td>
+                    <td class="positivo">-3.721.150 €</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="translatable" data-es="4. Umbral de Rentabilidad Financiera (Break-even)" data-en="4. Financial Break-even Point">4. Umbral de Rentabilidad Financiera (Break-even)</h2>
+        <div class="highlight-card">
+            <p class="translatable" data-es="Para cubrir los gastos operativos y el pago del préstamo de 2,77 M€/año (con cobertura), el hotel necesita una ocupación mínima de:" data-en="To cover operating expenses and the 2.77 M€/year loan payment (with hedging), the hotel needs a minimum occupancy of:">Para cubrir los gastos operativos y el pago del préstamo de 2,77 M€/año (con cobertura), el hotel necesita una ocupación mínima de:</p>
+            <h3>49,25% de Ocupación</h3>
+            <p class="translatable" data-es="(Cualquier punto por encima de esta cifra es beneficio neto directo para el comprador)." data-en="(Any point above this figure is direct net profit for the buyer).">(Cualquier punto por encima de esta cifra es beneficio neto directo para el comprador).</p>
+        </div>
+
+        <h2 class="translatable" data-es="5. Proyección de Cash Flow Neto Acumulado (15 Años)" data-en="5. Cumulative Net Cash Flow Projection (15 Years)">5. Proyección de Cash Flow Neto Acumulado (15 Años)</h2>
+        <p class="translatable" data-es="Considerando el escenario moderado (80% ocupación) con un incremento anual del ADR del 1.5% y estructura de cobertura recomendada." data-en="Considering the moderate scenario (80% occupancy) with an annual ADR increase of 1.5% and recommended hedging structure.">Considerando el escenario moderado (80% ocupación) con un incremento anual del ADR del 1.5% y estructura de cobertura recomendada.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th class="translatable" data-es="Periodo" data-en="Period">Periodo</th>
+                    <th class="translatable" data-es="EBITDA (GOP) Acumulado" data-en="Cumulative EBITDA (GOP)">EBITDA (GOP) Acumulado</th>
+                    <th class="translatable" data-es="Deuda Acumulada" data-en="Accumulated Debt">Deuda Acumulada</th>
+                    <th class="translatable" data-es="Excedente Neto Líquido" data-en="Net Liquid Surplus">Excedente Neto Líquido</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="translatable" data-es="Año 1 a 5" data-en="Year 1 to 5">Año 1 a 5</td>
+                    <td>23.415.220 €</td>
+                    <td>13.857.585 €</td>
+                    <td>9.557.635 €</td>
+                </tr>
+                <tr>
+                    <td class="translatable" data-es="Año 6 a 10" data-en="Year 6 to 10">Año 6 a 10</td>
+                    <td>25.224.310 €</td>
+                    <td>13.857.585 €</td>
+                    <td>11.366.725 €</td>
+                </tr>
+                <tr>
+                    <td class="translatable" data-es="Año 11 a 15" data-en="Year 11 to 15">Año 11 a 15</td>
+                    <td>27.173.450 €</td>
+                    <td>13.857.585 €</td>
+                    <td>13.315.865 €</td>
+                </tr>
+                <tr style="background-color: #d4edda; font-weight: bold;">
+                    <td class="translatable" data-es="TOTAL 15 AÑOS" data-en="TOTAL 15 YEARS">TOTAL 15 AÑOS</td>
+                    <td>75.812.980 €</td>
+                    <td>41.572.755 €</td>
+                    <td class="positivo">34.240.225 €</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer-note">
+            <p class="translatable" data-es="<strong>Nota técnica:</strong> Al finalizar el año 15, el inversor posee un activo valorado en >40.000.000 € (libre de cargas) + un excedente de caja acumulado de 34,2 M€. El modelo asume que Hilton mantiene el Management Agreement y que los gastos de capital (FF&E Reserve) están integrados en el 60% de costes operativos. Se recomienda la implementación de una estrategia de cobertura de cambio divisa para mitigar el riesgo de depreciación del EUR frente al USD." data-en="<strong>Technical Note:</strong> At the end of year 15, the investor owns an asset valued at >40,000,000 € (debt-free) + a cumulative cash surplus of 34.2 M€. The model assumes Hilton maintains the Management Agreement and that capital expenses (FF&E Reserve) are integrated into the 60% operating costs. Implementation of a currency hedging strategy is recommended to mitigate the risk of EUR depreciation against USD."><strong>Nota técnica:</strong> Al finalizar el año 15, el inversor posee un activo valorado en >40.000.000 € (libre de cargas) + un excedente de caja acumulado de 34,2 M€. El modelo asume que Hilton mantiene el Management Agreement y que los gastos de capital (FF&E Reserve) están integrados en el 60% de costes operativos. Se recomienda la implementación de una estrategia de cobertura de cambio divisa para mitigar el riesgo de depreciación del EUR frente al USD.</p>
+        </div>
+    </div>
+
+    <!-- Sección de video -->
+    <div class="video-container">
+        <video controls poster="https://via.placeholder.com/800x450/3498db/ffffff?text=Video+Preview">
+            <source src="video/cenica.mp4" type="video/mp4">
+            <p class="translatable" data-es="Tu navegador no soporta el elemento de video. Por favor, descarga el video <a href='video/cenica.mp4'>aquí</a>." data-en="Your browser does not support the video element. Please download the video <a href='video/cenica.mp4'>here</a>.">Tu navegador no soporta el elemento de video. Por favor, descarga el video <a href='video/cenica.mp4'>aquí</a>.</p>
+        </video>
+        <div class="video-caption translatable" data-es="Video del Hotel Cenica Porto" data-en="Cenica Porto Hotel Video">Video del Hotel Cenica Porto</div>
+        <div class="video-controls">
+            <button class="video-btn" id="playPauseBtn">
+                <span class="translatable" data-es="Reproducir" data-en="Play">Reproducir</span>
+            </button>
+            <button class="video-btn" id="muteBtn">
+                <span class="translatable" data-es="Silenciar" data-en="Mute">Silenciar</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Galería de imágenes -->
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="images/lobbycenica.png" alt="Lobby Cenica">
+            <div class="gallery-caption translatable" data-es="Lobby Cenica" data-en="Lobby Cenica">Lobby Cenica</div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/hotelcenicaporto.png" alt="Hotel Cenica Porto">
+            <div class="gallery-caption translatable" data-es="Hotel Cenica Porto" data-en="Hotel Cenica Porto">Hotel Cenica Porto</div>
+        </div>
+        <div class="gallery-item">
+            <img src="images/bar1cenica.png" alt="Bar Cenica">
+            <div class="gallery-caption translatable" data-es="Bar Cenica" data-en="Bar Cenica">Bar Cenica</div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p class="translatable" data-es="&copy; 2026 Takyma Investment Pioneer - Todos los derechos reservados" data-en="&copy; 2026 Takyma Investment Pioneer - All rights reserved">&copy; 2026 Takyma Investment Pioneer - Todos los derechos reservados</p>
+    </footer>
+</div>
+
+<script>
+    // Función para cambiar de idioma
+    document.getElementById('langToggle').addEventListener('click', function() {
+        const lang = this.textContent === 'ES' ? 'EN' : 'ES';
+        this.textContent = lang;
+        
+        // Obtener todos los elementos translatable
+        const translatableElements = document.querySelectorAll('.translatable');
+        
+        // Aplicar transición de opacidad
+        translatableElements.forEach(el => {
+            el.style.opacity = '0';
+        });
+        
+        // Cambiar el texto después de la transición
+        setTimeout(() => {
+            translatableElements.forEach(el => {
+                const text = el.getAttribute(`data-${lang}`);
+                if (text) {
+                    el.textContent = text;
+                }
+                // Restaurar opacidad
+                el.style.opacity = '1';
+            });
+            
+            // Actualizar el atributo lang del documento
+            document.documentElement.lang = lang === 'ES' ? 'es' : 'en';
+        }, 300);
+    });
+
+    // Controles de video personalizados
+    const video = document.querySelector('video');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const muteBtn = document.getElementById('muteBtn');
+
+    playPauseBtn.addEventListener('click', function() {
+        if (video.paused) {
+            video.play();
+            playPauseBtn.querySelector('span').textContent = document.querySelector('#playPauseBtn span').getAttribute('data-es') === 'Reproducir' ? 'Pausar' : 'Pause';
+        } else {
+            video.pause();
+            playPauseBtn.querySelector('span').textContent = document.querySelector('#playPauseBtn span').getAttribute('data-es') === 'Reproducir' ? 'Reproducir' : 'Play';
+        }
+    });
+
+    muteBtn.addEventListener('click', function() {
+        video.muted = !video.muted;
+        muteBtn.querySelector('span').textContent = video.muted ? 
+            (document.querySelector('#muteBtn span').getAttribute('data-es') === 'Silenciar' ? 'Activar sonido' : 'Unmute') : 
+            (document.querySelector('#muteBtn span').getAttribute('data-es') === 'Silenciar' ? 'Silenciar' : 'Mute');
+    });
+
+    // Actualizar texto de botones cuando cambia el idioma
+    document.getElementById('langToggle').addEventListener('click', function() {
+        const lang = this.textContent === 'ES' ? 'EN' : 'ES';
+        
+        // Actualizar textos de botones de video
+        if (video.paused) {
+            playPauseBtn.querySelector('span').textContent = lang === 'ES' ? 'Reproducir' : 'Play';
+        } else {
+            playPauseBtn.querySelector('span').textContent = lang === 'ES' ? 'Pausar' : 'Pause';
+        }
+        
+        muteBtn.querySelector('span').textContent = video.muted ? 
+            (lang === 'ES' ? 'Activar sonido' : 'Unmute') : 
+            (lang === 'ES' ? 'Silenciar' : 'Mute');
+    });
+</script>
+
+</body>
+</html>
